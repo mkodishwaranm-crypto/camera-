@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camera Access Demo</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px;
+}
+button {
+  padding: 14px 22px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #1685ff;
+  color: white;
+  font-size: 17px;
+}
+video {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h2>My Camera Demo</h2>
+<p>கேமராவைத் திறக்க கீழே அழுத்தவும்.</p>
+
+<button onclick="startCamera()">Open Camera</button>
+<button onclick="stopCamera()">Stop Camera</button>
+
+<br>
+<video id="camera" autoplay playsinline></video>
+<p id="status">Camera நிறுத்தப்பட்டுள்ளது</p>
+
+<script>
+let stream = null;
+
+async function startCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: true,
+      audio: false
+    });
+
+    document.getElementById("camera").srcObject = stream;
+    document.getElementById("status").innerText =
+      "Camera இயங்குகிறது";
+  } catch (error) {
+    document.getElementById("status").innerText =
+      "Camera Permission கிடைக்கவில்லை";
+  }
+}
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+
+  document.getElementById("camera").srcObject = null;
+  document.getElementById("status").innerText =
+    "Camera நிறுத்தப்பட்டுள்ளது";
+}
+</script>
+
+</body>
+</html>
